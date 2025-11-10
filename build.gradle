@@ -27,8 +27,21 @@ dependencies {
 	annotationProcessor 'org.projectlombok:lombok'
 
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-	runtimeOnly 'com.h2database:h2'
+
+	runtimeOnly 'org.postgresql:postgresql'
+
 }
+
+bootJar {
+	archiveBaseName.set("ReviewsApp")
+	archiveVersion.set("")
+	archiveClassifier.set("")
+}
+
+springBoot {
+	mainClass = 'com.example.demo.ReviewsApplication' // change this to your main class
+}
+
 
 tasks.named('test') {
 	useJUnitPlatform()
